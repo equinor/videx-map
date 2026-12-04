@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.6](https://github.com/equinor/videx-map/compare/v2.2.5...v2.2.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **taskless:** vulnerablilties 04-12-26 ([#415](https://github.com/equinor/videx-map/issues/415)) ([9cd5666](https://github.com/equinor/videx-map/commit/9cd5666770b8f8d324ecc87e6d02a638994ed3a0))
+
 ## [2.2.5](https://github.com/equinor/videx-map/compare/v2.2.4...v2.2.5) (2026-11-26)
 
 
