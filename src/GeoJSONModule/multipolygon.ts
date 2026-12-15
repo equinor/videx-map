@@ -68,7 +68,8 @@ interface OutlineUniform {
 }
 
 export interface FeatureMesh {
-  fill: {
+  /** Undefined when the fill is fully transparent */
+  fill?: {
     mesh: Mesh<Geometry, Shader>;
     uniform: FillUniform;
   };
@@ -273,16 +274,21 @@ export default class GeoJSONMultiPolygon {
       },
     };
 
-    const polygonMesh = LineMesh.from(
-      meshData.vertices,
-      meshData.triangles,
-      GeoJSONVertexShaderFill,
-      GeoJSONFragmentShaderFill,
-      fillUniform,
-    );
     container.zIndex = zIndex;
 
-    container.addChild(polygonMesh);
+    // A fully transparent fill draws nothing, so skip the mesh and its draw call
+    let fill: FeatureMesh['fill'];
+    if (featureStyle.fillOpacity) {
+      const polygonMesh = LineMesh.from(
+        meshData.vertices,
+        meshData.triangles,
+        GeoJSONVertexShaderFill,
+        GeoJSONFragmentShaderFill,
+        fillUniform,
+      );
+      container.addChild(polygonMesh);
+      fill = { mesh: polygonMesh, uniform: fillUniform };
+    }
 
     const polygonOutlineMesh = LineMesh.from(
       outlineData.vertices,
@@ -296,10 +302,7 @@ export default class GeoJSONMultiPolygon {
     container.addChild(polygonOutlineMesh);
 
     return {
-      fill: {
-        mesh: polygonMesh,
-        uniform: fillUniform,
-      },
+      fill,
       outline: {
         mesh: polygonOutlineMesh,
         uniform: outlineUniform,
