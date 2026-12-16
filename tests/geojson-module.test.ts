@@ -1,4 +1,66 @@
 import { GeoJSONModule } from '../src/GeoJSONModule';
+import { FeatureProps } from '../src/GeoJSONModule/interfaces';
+
+describe('GeoJSONModule fill', () => {
+  const square = [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+    [0, 0],
+  ];
+  const collection = (): GeoJSON.FeatureCollection => ({
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: {},
+        geometry: { type: 'Polygon', coordinates: [square] },
+      },
+      {
+        type: 'Feature',
+        properties: {},
+        geometry: { type: 'MultiPolygon', coordinates: [[square], [square]] },
+      },
+    ],
+  });
+  const createModule = () => {
+    const module = new GeoJSONModule({});
+    // Only the projection is used when adding features
+    module.pixiOverlay = {
+      utils: {
+        latLngToLayerPoint: ([lat, lng]: [number, number]) => ({
+          x: lng,
+          y: lat,
+        }),
+      },
+    } as unknown as GeoJSONModule['pixiOverlay'];
+    return module;
+  };
+  const props = (fillOpacity: number) => (): FeatureProps => ({
+    id: 0,
+    label: '',
+    style: { lineColor: '#000000', lineWidth: 0.1, fillOpacity },
+  });
+
+  test('Should skip fill meshes when fill is transparent', () => {
+    const module = createModule();
+    module.set(collection(), props(0));
+    expect(module.polygons.features[0].fill).toBeUndefined();
+    expect(module.multipolygons.features.every(f => !f.fill)).toBeTruthy();
+    expect(module.polygons.container.children).toHaveLength(1);
+    expect(module.multipolygons.container.children).toHaveLength(2);
+  });
+
+  test('Should create fill meshes when fill is visible', () => {
+    const module = createModule();
+    module.set(collection(), props(0.5));
+    expect(module.polygons.features[0].fill).toBeDefined();
+    expect(module.multipolygons.features.every(f => f.fill)).toBeTruthy();
+    expect(module.polygons.container.children).toHaveLength(2);
+    expect(module.multipolygons.container.children).toHaveLength(4);
+  });
+});
 
 describe('GeoJSONModule minZoom', () => {
   test('Should be visible at all zooms without minZoom', () => {
