@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.7](https://github.com/equinor/videx-map/compare/v2.2.6...v2.2.7) (2026-12-16)
+
+
+### Bug Fixes
+
+* do not draw fill on fill opacity zero ([#421](https://github.com/equinor/videx-map/issues/421)) ([76551c4](https://github.com/equinor/videx-map/commit/76551c4425dd59ce57832647449ea77f138ed811))
+
 ## [2.2.6](https://github.com/equinor/videx-map/compare/v2.2.5...v2.2.6) (2026-12-04)
 
 
