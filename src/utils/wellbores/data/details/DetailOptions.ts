@@ -5,6 +5,7 @@ export type RelativePosition = number | [number, number];
 
 export interface DetailOptions {
   getData: (wellbore: SourceData, group: string) => RelativePosition[];
+  /** Currently ignored; all details are rendered as shoes. */
   shape?: string;
   color?: [number, number, number];
 }
