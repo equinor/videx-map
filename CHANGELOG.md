@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.8](https://github.com/equinor/videx-map/compare/v2.2.7...v2.2.8) (2026-12-17)
+
+
+### Bug Fixes
+
+* **npm:** bump vite from 8.3.5 to 8.4.4 ([#423](https://github.com/equinor/videx-map/issues/423)) ([77e294f](https://github.com/equinor/videx-map/commit/77e294ff18a428690f617c57a5acdf2885e98831))
+
 ## [2.2.7](https://github.com/equinor/videx-map/compare/v2.2.6...v2.2.7) (2026-12-16)
 
 
