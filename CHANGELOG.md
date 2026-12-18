@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.9](https://github.com/equinor/videx-map/compare/v2.2.8...v2.2.9) (2026-12-18)
+
+
+### Bug Fixes
+
+* **309:** remove switch for shape handling ([#426](https://github.com/equinor/videx-map/issues/426)) ([452822d](https://github.com/equinor/videx-map/commit/452822d5337af16fe41c849dd035e742327b2057))
+
 ## [2.2.8](https://github.com/equinor/videx-map/compare/v2.2.7...v2.2.8) (2026-12-17)
 
 
